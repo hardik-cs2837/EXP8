@@ -1,0 +1,99 @@
+.header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.logout-btn {
+    background: var(--glass-border);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.auth-links {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-links a {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
+.auth-links a:first-of-type {
+    color: var(--text-main);
+}
+
+.auth-links a.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    box-shadow: 0 4px 15px rgba(126, 87, 255, 0.3);
+}
+
+.auth-links a.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(126, 87, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+}
+

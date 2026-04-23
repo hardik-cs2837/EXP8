@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jwt-react-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - JWT_SECRET=mySecretKeyForJWTGenerationAndVerificationProcessWithMinimumLength256BitsForHS256Algorithm
+      - JWT_EXPIRATION=3600000
+    networks:
+      - jwt-network
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: jwt-react-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080/api
+    networks:
+      - jwt-network
+    depends_on:
+      - backend
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: jwt-postgres
+    environment:
+      - POSTGRES_DB=jwtdb
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - jwt-network
+
+volumes:
+  postgres_data:
+
+networks:
+  jwt-network:
+    driver: bridge

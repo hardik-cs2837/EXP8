@@ -1,0 +1,23 @@
+.dashboard {
+    min-height: calc(100vh - 80px);
+    background: radial-gradient(circle at center, hsl(230, 25%, 15%), var(--bg-dark));
+    padding: 60px 24px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
